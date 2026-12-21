@@ -1,0 +1,15 @@
+{{ $title := "Personal notebook" }}
+{{ $path := "og/site.png" }}
+{{ if .IsPage }}
+  {{ $title = .Title }}
+  {{ $path = printf "og%s.png" (strings.TrimSuffix "/" .RelPermalink) }}
+  {{/* Retain the two previously published image URLs. */}}
+  {{ if in (slice "/work/kubernetes-platform-architecture" "/leadership/building-devops-engineering") .Path }}
+    {{ $path = printf "og/%s.png" .File.ContentBaseName }}
+  {{ end }}
+{{ end }}
+{{ $base := resources.Get "social.png" }}
+{{ $titleFilter := images.Text ($title | truncate 130) (dict "size" 54 "color" "#192b22" "x" 64 "y" 205 "linespacing" 12) }}
+{{ $byline := images.Text site.Title (dict "size" 38 "color" "#255f47" "x" 64 "y" 68) }}
+{{ $card := $base | images.Filter $byline $titleFilter | resources.Copy $path }}
+{{ return $card.Permalink }}

@@ -9,8 +9,8 @@
   "address" (dict "@type" "PostalAddress" "addressLocality" "Metro Vancouver" "addressRegion" "BC" "addressCountry" "CA")
   "sameAs" (slice site.Params.linkedin site.Params.github)
 -}}
-<script type="application/ld+json">{{ $person | jsonify }}</script>
-{{- else if and .IsPage (eq .Section "writing") -}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- else if and .IsPage (in (slice "writing" "work" "leadership") .Section) (not .Date.IsZero) -}}
 {{- $article := dict
   "@context" "https://schema.org"
   "@type" "BlogPosting"
@@ -19,5 +19,5 @@
   "url" .Permalink
   "author" (dict "@type" "Person" "name" site.Params.authorName "url" site.BaseURL)
 -}}
-<script type="application/ld+json">{{ $article | jsonify }}</script>
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
 {{- end -}}

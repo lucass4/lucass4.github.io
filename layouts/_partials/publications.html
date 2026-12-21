@@ -1,4 +1,5 @@
-{{/* Sort ties by title so same-day releases have a stable order across every surface. */}}
+{{/* Hugo uses title order to break ties in the initial collection. Stable sort by date
+puts dated cases and writing in a single timeline regardless of portfolio weight. */}}
 {{ $pages := where site.RegularPages "Section" "in" (slice "writing" "work" "leadership") }}
 {{ $dated := where $pages "Date.IsZero" false }}
 {{ return (sort (sort $dated "Title") "Date" "desc") }}

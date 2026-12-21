@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ .title }}</title>
+  {{ partial "head/assets.html" . }}
+  <style>main{max-width:92rem;margin:auto;padding:1rem}.arch__svg{min-width:60rem}.drawing{overflow:auto}</style>
+</head>
+<body>
+  <main>
+    <h1>{{ .title }}</h1>
+    {{ partial "svg-defs.html" . }}
+    <div class="drawing">{{ .drawing | safeHTML }}</div>
+    {{ .description | markdownify }}
+  </main>
+</body>
+</html>

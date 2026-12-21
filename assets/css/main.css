@@ -363,6 +363,8 @@ hr {
   border-radius: var(--radius-lg);
 }
 
+.toc__desktop { display:none; }
+
 .toc__summary {
   cursor: pointer;
   list-style: none;
@@ -468,19 +470,8 @@ hr {
     border-radius: 0;
   }
 
-  /* Expanded by CSS rather than by script, so the first paint is already
-     correct. Guarded: where ::details-content is unsupported the summary
-     stays visible and clickable, so the list is never unreachable. */
-  @supports selector(details::details-content) {
-    .toc__details::details-content {
-      content-visibility: visible;
-      block-size: auto;
-    }
-
-    .prose-layout > .toc .toc__summary {
-      display: none;
-    }
-  }
+  .toc__details { display:none; }
+  .toc__desktop { display:block; }
 
   .prose-layout > .toc ul {
     font-size: var(--step--1);

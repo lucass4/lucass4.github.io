@@ -1,38 +1,4 @@
-{{/* Architecture diagram.
-
-       {{< architecture svg="infrastructure-agent" label="..." caption="..." >}}
-       [Request] Slack
-       -> request
-       [Orchestration] LangGraph*
-       ---
-       ### Components
-       - **Slack** is the request interface...
-       {{< /architecture >}}
-
-     Inner content is split on a `---` line. Above it is the mobile
-     composition; below it is the text alternative.
-
-     Mobile syntax, one line each:
-       [Group name] Chip, Chip*, Chip      a group card; * emphasises a chip
-       +[Group name] Chip, Chip            a group card nested in the one above
-       -> verb                             a labelled connector to the next card
-       !! Note :: detail                   something attached to the side of the
-                                           sequence, not a stage in it
-
-     Three representations, one per context, and exactly one of them is in the
-     accessibility tree at a time:
-
-       >= 60rem   the SVG. A labelled group whose nodes are focusable and
-                  carry aria-labels naming their connections, which is what
-                  gives keyboard users the same highlighting a mouse gets.
-       <  60rem   the grouped cards below, as real text that reflows.
-       always     the text alternative, sr-only, for the detail neither
-                  visual form carries.
-
-     The SVG is deliberately not aria-hidden: focusable elements inside an
-     aria-hidden subtree are a WCAG failure, so the choice was between
-     keyboard parity and a decorative SVG, and keyboard parity won.
-*/}}
+{{/* One source diagram, responsive grouping, and a text description. */}}
 {{- $name := .Get "svg" -}}
 {{- $res := resources.Get (printf "diagrams/%s.svg" $name) -}}
 {{- $id := printf "arch-%s" (anchorize $name) -}}
@@ -44,6 +10,11 @@
   <p class="arch__label mono" id="{{ $id }}-label">{{ .Get "label" | default "Architecture" }}</p>
 
   {{- with $res }}
+  {{ with $res }}
+    {{ $path := printf "figures/%s/%s/index.html" $.Page.File.ContentBaseName $id }}
+    {{ $view := resources.Get "diagram-view.html" | resources.ExecuteAsTemplate $path (dict "title" ($.Get "label") "drawing" .Content "description" $alt) }}
+    <a class="arch__expand" href="{{ $view.RelPermalink }}">Open full-size diagram</a>
+  {{ end }}
   <div class="arch__canvas">
     {{ .Content | safeHTML }}
   </div>
@@ -89,11 +60,12 @@
     {{- end }}
   </div>
 
-  {{- with $alt }}
-  <div class="arch__alt">
+  {{ with $alt }}
+  <details class="arch__description">
+    <summary>Diagram description</summary>
     {{ . | markdownify }}
-  </div>
-  {{- end }}
+  </details>
+  {{ end }}
 
   {{- with .Get "caption" }}
   <figcaption>{{ . | markdownify }}</figcaption>

@@ -418,8 +418,8 @@ There's also a performance cost to intercepting syscalls and implementing kernel
 functionality in user space. How much that matters depends heavily on the workload.
 
 I ran a few experiments comparing filesystem operations, Redis, and CPU-intensive work,
-and the differences were substantial. I'll cover those measurements separately because
-they're worth examining in detail.
+and the differences were substantial. The [benchmark results](/writing/benchmarking-gvisor-isolation-cost/) show how
+pipelining changed Redis throughput on my VM.
 
 I wouldn't use gVisor for every workload. For untrusted code, the extra isolation boundary
 makes sense to me. For everything else, I'd want to understand the threat model,

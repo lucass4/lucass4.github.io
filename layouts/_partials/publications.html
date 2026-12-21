@@ -1,5 +1,12 @@
 {{/* Hugo uses title order to break ties in the initial collection. Stable sort by date
 puts dated cases and writing in a single timeline regardless of portfolio weight. */}}
 {{ $pages := where site.RegularPages "Section" "in" (slice "writing" "work" "leadership") }}
+{{ if hugo.IsProduction }}
+  {{ range where $pages "Date.IsZero" true }}
+    {{ if and (eq .Section "writing") (not .Draft) }}
+      {{ errorf "Missing publication date in %s. Set date or mark the article as a draft." .File.Path }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ $dated := where $pages "Date.IsZero" false }}
 {{ return (sort (sort $dated "Title") "Date" "desc") }}

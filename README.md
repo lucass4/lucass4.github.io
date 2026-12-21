@@ -27,8 +27,9 @@ hugo new content --kind case-study work/a-decision.md
 ```
 
 Use the note template for an essay as well. Remove the prompt before publication.
-Set the publication date and clear the draft flag when ready. A complete article
-can be this short.
+Set the publication date and clear the draft flag when ready. The production build
+reports the path of any non-draft Writing article missing its date. A complete
+article can be this short.
 
 ```markdown
 ---
@@ -44,7 +45,8 @@ A correction keeps the original date. Explain a material correction beside the
 result. Publish a new investigation when a later experiment answers a new question.
 Link related reading directly from the relevant paragraph or the end of the piece.
 
-The default excerpt is the opening paragraph. Supply `summary` to override it.
+The default excerpt is the first paragraph outside a figure. Supply `summary` to
+override it.
 An optional `description` supplies the article standfirst and search description.
 Tags are optional. Hugo generates a title-specific social preview image at build
 time, including for a minimal article.

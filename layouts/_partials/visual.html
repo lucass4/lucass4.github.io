@@ -1,0 +1,35 @@
+{{ $page := .page }}
+{{ $compact := .compact }}
+{{ with $page.Params.visual }}
+  {{ if eq .kind "chart" }}
+  <figure class="plot">
+    <figcaption>{{ if $compact }}{{ .compactTitle | default .title }}{{ else }}{{ .title }}{{ end }}</figcaption>
+    {{ with .subtitle }}<p>{{ . }}</p>{{ end }}
+    {{ $max := .max | default 100 | float }}
+    {{ if le $max 0 }}{{ errorf "Chart maximum must be positive on %s" $page.Path }}{{ end }}
+    {{ $unit := .unit | default "" }}
+    <div class="axis" aria-hidden="true"><span>0</span><span>{{ div $max 2 }}{{ $unit }}</span><span>{{ $max }}{{ $unit }}</span></div>
+    {{ range .rows }}
+      {{ if or (lt (float .value) 0) (gt (float .value) $max) }}{{ errorf "Chart row %q exceeds the scale on %s" .label $page.Path }}{{ end }}
+      {{ if or (not $compact) (not .detailOnly) }}
+        <div class="plotline"><span>{{ .label }}</span><b>{{ .value }}{{ $unit }}</b>
+          <i aria-hidden="true" style="{{ printf "--value:%.2f%%" (mul 100 (div (float .value) $max)) | safeCSS }}"></i>
+        </div>
+      {{ end }}
+    {{ end }}
+    {{ if not $compact }}{{ with .caption }}<p>{{ . | markdownify }}</p>{{ end }}{{ end }}
+    {{ with .anchor }}{{ if $compact }}<a href="{{ $page.RelPermalink }}#{{ . }}">See the measurements</a>{{ end }}{{ end }}
+  </figure>
+  {{ else if in (slice "photo" "diagram") .kind }}
+    {{ if not .alt }}{{ errorf "Describe the feature image with visual.alt on %s" $page.Path }}{{ end }}
+    {{ $visual := . }}
+    {{ with $page.Resources.Get .src }}
+    <figure class="feature-image {{ $visual.kind }}">
+      <img src="{{ .RelPermalink }}" alt="{{ $visual.alt }}"{{ if ne .MediaType.SubType "svg" }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}>
+      {{ with $visual.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+    {{ else }}{{ errorf "Missing visual resource %q on %s" .src $page.Path }}{{ end }}
+  {{ else }}
+    {{ errorf "Unknown visual.kind %q on %s" .kind $page.Path }}
+  {{ end }}
+{{ end }}

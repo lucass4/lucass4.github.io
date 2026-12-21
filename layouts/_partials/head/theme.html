@@ -1,0 +1,12 @@
+  {{/* Inline and first so the stored theme is applied before paint. Without
+       JS, CSS falls back to prefers-color-scheme, so this is enhancement. */}}
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>

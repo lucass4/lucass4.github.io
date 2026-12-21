@@ -4,8 +4,11 @@
     <header class="page-head page-head--compact">
       <p class="page-head__kicker mono">
         <a href="{{ (site.GetPage "/writing").RelPermalink }}">Writing</a>
+        {{ if .Draft }}<span class="sep" aria-hidden="true">·</span><span>Draft</span>{{ end }}
+        {{ if not .Date.IsZero }}
         <span class="sep" aria-hidden="true">·</span>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        {{ end }}
         {{- if ge .ReadingTime 1 }}
         <span class="sep" aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span>
         {{- end }}

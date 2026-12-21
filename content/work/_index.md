@@ -1,6 +1,6 @@
 ---
 title: "Work"
-linkTitle: "Technical Work"
+linkTitle: "Work"
 type: "case"
 cascade:
   type: "case"

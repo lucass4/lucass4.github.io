@@ -1,0 +1,14 @@
+<div class="table-scroll" role="region" aria-label="Table {{ add .Ordinal 1 }}" tabindex="0">
+  <table{{ with .Attributes.id }} id="{{ . }}"{{ end }}{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
+    {{ range $index, $rows := slice .THead .TBody }}
+      {{ if $index }}<tbody>{{ else }}<thead>{{ end }}
+      {{ range $rows }}<tr>
+        {{ range . }}
+          {{ if $index }}<td{{ with .Alignment }} style="text-align:{{ . }}"{{ end }}>{{ .Text }}</td>
+          {{ else }}<th scope="col"{{ with .Alignment }} style="text-align:{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}
+        {{ end }}
+      </tr>{{ end }}
+      {{ if $index }}</tbody>{{ else }}</thead>{{ end }}
+    {{ end }}
+  </table>
+</div>

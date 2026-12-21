@@ -1,36 +1,33 @@
-// Adds a copy button to each highlighted code block. No-ops when the page has
-// no code, and when the Clipboard API is unavailable.
+// A persistent live region announces the outcome without moving keyboard focus.
 (function () {
   if (!navigator.clipboard) return;
-  var blocks = document.querySelectorAll(".prose .highlight");
-  if (!blocks.length) return;
-
-  Array.prototype.forEach.call(blocks, function (block) {
+  document.querySelectorAll(".prose .highlight").forEach(function (block) {
     var code = block.querySelector("pre > code");
     if (!code) return;
 
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "copy-code mono";
-    btn.textContent = "Copy";
-    btn.setAttribute("aria-label", "Copy code to clipboard");
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-code mono";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", "Copy code to clipboard");
 
+    var status = document.createElement("span");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
     var reset;
-    btn.addEventListener("click", function () {
-      navigator.clipboard.writeText(code.innerText).then(
-        function () {
-          btn.textContent = "Copied";
-          clearTimeout(reset);
-          reset = setTimeout(function () {
-            btn.textContent = "Copy";
-          }, 2000);
-        },
-        function () {
-          btn.textContent = "Failed";
-        }
-      );
+    button.addEventListener("click", async function () {
+      clearTimeout(reset);
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        button.textContent = "Copied";
+        status.textContent = "Code copied to clipboard.";
+      } catch {
+        button.textContent = "Failed";
+        status.textContent = "Copy failed. Select the code and copy it manually.";
+      }
+      reset = setTimeout(function () { button.textContent = "Copy"; }, 2500);
     });
-
-    block.appendChild(btn);
+    block.append(button, status);
   });
 })();

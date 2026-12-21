@@ -1,162 +1,129 @@
 # lucassantanna.ca
 
-Personal site. Hugo with a custom theme, deployed to GitHub Pages from `main` by
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+A personal notebook built with Hugo and a custom theme. The Pages workflow builds
+pull requests. Only an update to main can deploy the site.
 
-## Running it
+## Run locally
 
-Requires Hugo 0.169 or later. Extended is not strictly needed, since the stylesheet is
-plain CSS, but the workflow installs extended and `brew install hugo` gives it to you.
-
-```sh
-hugo server          # http://localhost:1313, drafts hidden
-hugo server -D       # include drafts
-hugo --gc --minify   # production build into public/
-```
-
-There is no Node step and no npm install. The previous theme needed PostCSS; this one
-does not.
-
-## Layout
-
-```
-assets/css/main.css            design tokens and all component styles
-assets/css/diagram-system.css  architecture diagrams: SVG vocabulary and mobile cards
-assets/css/chroma.css          generated syntax highlighting, see below
-assets/diagrams/               one SVG per architecture diagram
-assets/js/                     theme toggle and copy-code, both progressive enhancement
-content/_index.md              home page lede
-content/about.md               about page, including the career timeline
-content/resume.md              resume page, describing both resume versions
-content/leadership/            management case studies
-content/work/                  architecture case studies
-drafts/                        articles not ready to publish; Hugo never reads this
-layouts/                       the theme; layouts/case/ renders both content/leadership/
-                                and content/work/, selected by `type: "case"` plus
-                                `cascade: { type: "case" }` on each section's _index.md
-static/favicon.svg
-tools/gen-chroma.py            regenerates assets/css/chroma.css
-```
-
-`layouts/` has no `themes/` directory and `hugo.toml` sets no `theme`, so the templates
-in `layouts/` *are* the theme.
-
-### Design tokens
-
-Colour, type scale, spacing, radii and measure all live as CSS custom properties at the
-top of `assets/css/main.css`. Light is the default; dark comes from
-`prefers-color-scheme`, and `[data-theme]` on `<html>` overrides the system preference
-when someone uses the toggle. With JavaScript disabled the toggle stays hidden and the
-system preference still applies.
-
-### Syntax highlighting
-
-`assets/css/chroma.css` is generated. Do not edit it by hand:
+Use the Hugo version pinned in `.github/workflows/pages.yml`, currently 0.169.0.
 
 ```sh
-python3 tools/gen-chroma.py > assets/css/chroma.css
+hugo server -D          # include local drafts
+hugo --gc --minify      # production build in public/
 ```
 
-It stitches `github` (light) and `github-dark` (dark) together and resets any token class
-that the light style colours but the dark style omits. Without that reset, `github`'s
-near-black punctuation colour applies on the dark surface and every colon in a YAML
-block disappears.
+Use a clean destination when checking production output after a draft preview.
+Hugo can leave files from a previous invocation in an existing destination.
 
-## Adding content
+## Publish a piece
 
-A case study goes in `content/work/` (architecture) or `content/leadership/`
-(management); both sections share the same templates. A section's `_index.md` sets
-`type: "case"` for its own index page, but that alone doesn't reach the case studies
-inside it: without a matching `cascade: { type: "case" }`, each child page falls back
-to the generic `layouts/page.html`, silently and with no build error, so set both. A
-page that genuinely isn't a case study can opt back out of the cascade with its own
-`type: page`. Front matter it understands:
+Start directly at the permanent path. These commands create drafts with optional
+writing prompts. Any piece can also start as an ordinary Markdown file.
 
-| Key | Purpose |
-|---|---|
-| `problem` | One or two sentences, shown on the index and as the page standfirst |
-| `role` | What you actually did, shown on the index and the case study page |
-| `scale` | Size or reach, when there is a verified figure |
-| `outcome` | A sentence, shown in the factsheet on the case study page |
-| `metric` | The headline figure, e.g. `2 days → 30 seconds`. Shown large in indexes |
-| `metric_note` | Small print beside the figure |
-| `stack` | List, rendered as a monospace run |
-| `weight` | Order within the section, lowest first |
-| `description` | Meta description, `og:description` and `twitter:description` |
-| `period` | Date range on the factsheet. The template reads it; no case study sets one |
-
-Indexes show title, problem, `role` and `metric`. The prose `outcome`, plus `scale` and
-`stack`, appear only on the case study itself, in a factsheet that's always visible,
-never collapsed behind a tap. A sentence reads past in a list; a figure lands.
-
-Elsewhere: `preview` is the About page's standfirst on the home page, `tags` renders on
-articles in `content/writing/`, and `noindex` adds a robots meta tag.
-
-Case studies carry no `date`: they are ordered by `weight`, and a date would be published
-as `article:published_time` as though it were a publication date. Articles in
-`content/writing/` do have dates, and that is where the metadata comes from.
-
-To move a published case study between sections without breaking links to its old URL,
-set `aliases` in its front matter to a list of the old paths, and Hugo emits a redirect
-page at each one.
-
-### Home page
-
-The home page's selected work is `params.featured` in `hugo.toml`: an ordered list of
-content paths, rendered in that order regardless of section or `weight`. That's what lets
-it alternate leadership and architecture case studies, something a `weight` within one
-section can't express. Each path is read through `site.GetPage` and guarded with `with`,
-so a draft page or a typo is silently skipped rather than breaking the build.
-
-`impact` and `areas` are front matter on `content/_index.md` itself. `impact` is a list of
-`figure` / `note` pairs rendered as static text, no counters. `areas` is a list of
-`title` / `href` / `body`, rendered as the two areas of work above the case-study list.
-
-### Architecture diagrams
-
-Two shortcodes. Both follow the theme tokens, so a theme change restyles them, and both
-state responsibilities and relationships, not topology.
-
-`stack` is a layer diagram: what each layer is responsible for and which component does
-it. One row per line, fields separated by `::`. Semantic HTML throughout, so it reflows
-at 390px and stays selectable.
-
-```
-{{< stack label="Platform layers" caption="Optional, markdown allowed." >}}
-Layer name :: what it is responsible for :: component, component
-Compute :: Managed Kubernetes :: EKS
-{{< /stack >}}
+```sh
+hugo new content --kind note writing/one-observation.md
+hugo new content --kind investigation writing/a-question.md
+hugo new content --kind case-study work/a-decision.md
 ```
 
-`architecture` draws a component diagram. It has three representations and puts exactly
-one of them in the accessibility tree at a time: the inline SVG from
-`assets/diagrams/<name>.svg` at 60rem and above, whose nodes are focusable and carry
-aria-labels naming their connections; grouped cards below that, as real text that
-reflows; and an sr-only text alternative, always present, for the detail neither visual
-form carries. `assets/css/diagram-system.css` holds the shared SVG vocabulary, and the
-shortcode's own header comment documents the card syntax.
+Use the note template for an essay as well. Remove the prompt before publication.
+Set the publication date and clear the draft flag when ready. The production build
+reports the path of any non-draft Writing article missing its date. A complete
+article can be this short.
 
-```
-{{< architecture svg="infrastructure-agent" label="One request" caption="Optional." >}}
-[Request] Slack
--> prose request
-[Orchestration] LangGraph*
-+[Nested group] Runs inside the group above
-!! Secret redaction :: Not a stage a request passes through.
+```markdown
 ---
-The text alternative, below the `---` line.
-{{< /architecture >}}
+title: "The next thing I measured"
+date: 2026-12-21
+---
+
+The first run raised a question about how much time the service spent waiting.
 ```
 
-For both: only the lines you write become content. Add a diagram only when the underlying
-details are verified, and say in the caption what the diagram deliberately leaves out.
+Hugo orders the homepage, Writing archive and writing feed by publication date.
+A correction keeps the original date. Explain a material correction beside the
+result. Publish a new investigation when a later experiment answers a new question.
+Link related reading directly from the relevant paragraph or the end of the piece.
+
+The default excerpt is the first paragraph outside a figure. Supply `summary` to
+override it.
+An optional `description` supplies the article standfirst and search description.
+Tags are optional. Hugo generates a title-specific social preview image at build
+time, including for a minimal article.
+
+## Work and homepage selection
+
+New cases go under `content/work/`. Add `area: leadership` for a leadership case.
+The default area is platform engineering. Existing leadership URLs still work.
+Optional case fields include `problem`, `role`, `scale`, `outcome` and `stack`.
+New dated cases join Writing and RSS. The existing undated cases stay in Work.
+
+The newest piece leads unless `content/_index.md` selects a dated publication.
+Remove the optional `feature` line to restore the automatic lead. Recent writing
+excludes the feature. Choose up to two cases for the permanent Work links.
+
+```yaml
+feature: /writing/owning-what-ai-writes
+selectedWork:
+  - /work/kubernetes-platform-architecture
+  - /leadership/support-engineering-rotation
+```
+
+About contains personal background. Update roles, dates and education in
+`content/resume.md`. The writing feed is `/writing/index.xml`. The existing root
+feed also includes dated cases and writing.
+
+## Feature visuals
+
+Leave out `visual` for a text-only feature. To show the same figure in the article,
+put `{{< visual >}}` where the reader needs it. The homepage and article read the
+same values, description and attribution.
+
+For a photograph or diagram, use a Hugo leaf bundle such as
+`content/writing/a-question/index.md`. Put the image beside the Markdown file.
+Converting `a-question.md` to this layout preserves its published URL.
+
+```yaml
+visual:
+  kind: photo
+  src: ring.jpg
+  alt: "Steps leading to the blue corner of the ring"
+  caption: "Gleason’s Gym. [Carlos Pacheco](https://commons.wikimedia.org/wiki/File:Boxing_ring_at_Gleason%27s_Gym.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)."
+```
+
+Use `kind: diagram` with a bundle SVG or raster image. Describe its relationships
+in the alt text and article. Choose colours that work on both themes or provide
+a solid background within the image.
+
+For a bar chart, store values alongside the article. Use a positive maximum and
+values between zero and that maximum. The compact version can omit detail rows.
+
+```yaml
+visual:
+  kind: chart
+  title: Redis throughput
+  subtitle: gVisor as a share of runc
+  max: 100
+  unit: "%"
+  anchor: what-changed-with-pipelining
+  rows:
+    - {label: "Pipeline depth 1 · GET", value: 30.7}
+    - {label: "Pipeline depth 16 · GET", value: 57.4}
+  caption: "The article tables give the absolute throughput."
+```
+
+### Architecture diagrams in the reading column
+
+Existing diagrams use the `architecture` shortcode, a drawing in
+`assets/diagrams/`, a mobile grouping and a plain-language description after
+the separator. Readers can open the full-size drawing or its text description.
+The existing `stack` and `bars` shortcodes remain available for inline figures.
 
 #### Authoring an SVG
 
 The drawing is hand-placed. There is no layout engine, so coordinates, label positions
-and collisions are yours to get right. Both existing diagrams use a viewBox of roughly
-920x600 to 980x620 and scale to 100% width, which at the prose column's 672px renders
-10px type at about 7px.
+and collisions are yours to get right. Check labels at the inline drawing size and in the full-size view. On phones,
+the grouped description replaces the canvas.
 
 | Class | Goes on | Does |
 |---|---|---|
@@ -191,15 +158,3 @@ When a connector points at another connector instead of at a node, the component
 leaves is a gate on that edge. Kyverno is drawn that way: Argo CD applies to the API
 server, which calls the admission webhook and refuses the request itself on a deny, so
 nothing routes through Kyverno.
-
-Articles go in `content/writing/`. The section, its nav entry and the home page's Writing
-block all appear only once at least one article is published. There is no flag to set:
-the templates check whether the section has pages, which is what keeps an empty Writing
-link out of the navigation today.
-
-Anything with `draft: true` stays out of the production build.
-
-**A draft still creates its section.** A single `draft: true` file in `content/writing/`
-makes Hugo build an empty `/writing/` index and list it in the sitemap. Articles that are
-not ready live in `drafts/` at the repo root, which Hugo never reads. See
-[`drafts/README.md`](drafts/README.md).

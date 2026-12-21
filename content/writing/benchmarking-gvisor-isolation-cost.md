@@ -1,6 +1,20 @@
 ---
 title: "Benchmarking gVisor: How Much Does Isolation Cost?"
 date: 2026-11-24
+summary: "Moving syscalls out of the host kernel's normal execution path introduces overhead, but I wanted to understand how much of that overhead would show up in different workloads."
+visual:
+  kind: chart
+  title: Redis throughput
+  compactTitle: Redis GET throughput
+  subtitle: gVisor as a share of runc
+  unit: "%"
+  anchor: what-changed-with-pipelining
+  caption: Pipelining made both runtimes faster. The tables above have the absolute values.
+  rows:
+    - {label: "Pipeline depth 1 · GET", value: 30.7}
+    - {label: "Pipeline depth 1 · SET", value: 29.6, detailOnly: true}
+    - {label: "Pipeline depth 16 · GET", value: 57.4}
+    - {label: "Pipeline depth 16 · SET", value: 57.4, detailOnly: true}
 tags: ["gvisor", "containers", "linux", "performance"]
 description: "Measuring gVisor against runc on one ARM64 VM: SHA-256 hashing, Directfs versus Gofer-only filesystem operations, Redis with and without pipelining, and repeated getpid() calls."
 ---
@@ -217,14 +231,7 @@ With pipelining disabled, gVisor reached approximately 30% of native throughput.
 pipeline depth of 16, that increased to about 57%.
 
 
-{{< bars label="Redis throughput under gVisor, as a share of runc" max="100" reference="100" reference_label="runc throughput" caption="Pipelining made both runtimes faster, so the chart shows gVisor relative to `runc`. The tables above have the absolute values." >}}
-## Pipeline depth 1
-SET* :: 29.62 :: 29.6%
-GET* :: 30.71 :: 30.7%
-## Pipeline depth 16
-SET* :: 57.41 :: 57.4%
-GET* :: 57.42 :: 57.4%
-{{< /bars >}}
+{{< visual >}}
 
 The absolute performance gap remained significant, but the relative difference was
 smaller.

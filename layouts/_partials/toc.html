@@ -1,20 +1,11 @@
-{{/* Only worth a table of contents once a page has enough sections to need
-     one. Fragments.Identifiers is every heading anchor; Headings is a tree and
-     its length is 1 for a flat document.
-
-     The <details> ships closed. It used to ship open with JavaScript closing
-     it on small screens, which ran after first paint and cost ~0.27 CLS when
-     the content jumped up. Expansion is now CSS: above the sidebar
-     breakpoint ::details-content is forced visible and the summary hidden.
-     Where that selector is unsupported the summary stays, so the control
-     still works and nothing is unreachable. No script involved. */}}
 {{- if and (ge .WordCount 450) (ge (len .Fragments.Identifiers) 5) }}
-<aside class="toc" aria-labelledby="toc-title">
+<aside class="toc" aria-label="On this page">
   <details class="toc__details" id="toc-details">
     <summary class="toc__summary">
       <span class="toc__title mono" id="toc-title">On this page</span>
     </summary>
     {{ .TableOfContents }}
   </details>
+  <div class="toc__desktop">{{ replace .TableOfContents `id="TableOfContents"` `id="desktop-contents"` | safeHTML }}</div>
 </aside>
 {{- end }}

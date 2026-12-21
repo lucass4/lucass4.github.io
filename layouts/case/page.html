@@ -3,7 +3,8 @@
   <div class="wrap prose-layout">
     <header class="page-head page-head--compact">
       <p class="page-head__kicker mono">
-        <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.LinkTitle }}</a>
+        <a href="/work/">Work</a> · {{ if or (eq .Section "leadership") (eq .Params.area "leadership") }}Engineering leadership{{ else }}Platform engineering{{ end }}
+        {{ if not .Date.IsZero }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
         {{- with .Params.period }}
         <span class="sep" aria-hidden="true">·</span><span>{{ . }}</span>
         {{- end }}
@@ -27,7 +28,7 @@
         <div><dt>Outcome</dt><dd>{{ . }}</dd></div>
         {{- end }}
         {{- with .Params.stack }}
-        <div><dt>{{ if eq $.Section "leadership" }}Practices{{ else }}Stack{{ end }}</dt><dd>{{ delimit . ", " }}</dd></div>
+        <div><dt>{{ if or (eq $.Section "leadership") (eq $.Params.area "leadership") }}Practices{{ else }}Stack{{ end }}</dt><dd>{{ delimit . ", " }}</dd></div>
         {{- end }}
       </dl>
     </header>

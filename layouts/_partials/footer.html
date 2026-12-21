@@ -6,10 +6,11 @@
       <span>{{ site.Params.location }}</span>
     </p>
     <ul class="site-footer__links">
+      <li><a href="/resume/">Resume</a></li>
       <li><a href="{{ site.Params.linkedin }}" target="_blank" rel="me noopener">LinkedIn</a></li>
       <li><a href="{{ site.Params.github }}" target="_blank" rel="me noopener">GitHub</a></li>
-      {{- with site.Home.OutputFormats.Get "rss" }}
-      <li><a href="{{ .RelPermalink }}">RSS</a></li>
+      {{- with (site.GetPage "/writing").OutputFormats.Get "rss" }}
+      <li><a href="{{ .RelPermalink }}">Writing RSS</a></li>
       {{- end }}
     </ul>
   </div>

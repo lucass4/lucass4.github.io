@@ -4,7 +4,8 @@ date: 2026-11-24
 summary: "Moving syscalls out of the host kernel's normal execution path introduces overhead, but I wanted to understand how much of that overhead would show up in different workloads."
 visual:
   kind: chart
-  title: Redis GET throughput
+  title: Redis throughput
+  compactTitle: Redis GET throughput
   subtitle: gVisor as a share of runc
   unit: "%"
   anchor: what-changed-with-pipelining

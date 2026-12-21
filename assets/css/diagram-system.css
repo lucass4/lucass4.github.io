@@ -432,3 +432,10 @@
     transition: none;
   }
 }
+
+/* Borrow only the empty outer margin; the diagram ends before the contents rail. */
+@media (min-width:72rem) {
+  .prose .arch__canvas {
+    margin-inline-start: max(-13rem, calc((62rem - 100vw) / 2 + 2rem));
+  }
+}

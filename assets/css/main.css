@@ -62,9 +62,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --plate: #213b30;
-  --bar: #acd586;
-  --track: #3a5948;
-  --bg: #15221d;
+    --bar: #acd586;
+    --track: #3a5948;
+    --bg: #15221d;
     --surface: #1c3027;
     --text: #e5f0df;
     --text-dim: #b0c2b3;
@@ -603,7 +603,11 @@ hr {
   color: var(--text-dim);
 }
 
-.prose .table-scroll,
+.prose .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .prose table {
   width: 100%;
 }
@@ -611,8 +615,6 @@ hr {
 .prose table {
   border-collapse: collapse;
   font-size: var(--step-0);
-  display: block;
-  overflow-x: auto;
 }
 
 .prose th,

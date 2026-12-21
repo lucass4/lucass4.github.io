@@ -97,6 +97,7 @@
   letter-spacing: -0.025em;
 }
 .notebook .bio p {
+  text-wrap: pretty;
   line-height: 1.65;
   margin: 0.7rem 0;
 }
@@ -261,7 +262,7 @@
     margin-top: 17px;
     gap: 16px;
   }
-  .plot {
+  .notebook .plot {
     margin-top: 26px;
     padding: 22px;
   }
@@ -457,9 +458,6 @@ body:has(.prose-page, .collection) .frame {
   .year-group small {
     font-size: 12px;
   }
-  .experiment .feature-image {
-    margin-top: 26px;
-  }
 }
 .mode {
   width: 44px;
@@ -504,7 +502,7 @@ body:has(.prose-page, .collection) .frame {
   color: var(--text-dim);
 }
 @media (max-width: 760px) {
-  .experiment .feature-image {
+  .notebook .experiment :is(.feature-image, .plot) {
     margin-top: 26px;
   }
 }

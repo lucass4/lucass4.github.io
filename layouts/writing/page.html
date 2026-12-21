@@ -5,7 +5,7 @@
       <p class="page-head__kicker mono">
         <a href="{{ (site.GetPage "/writing").RelPermalink }}">Writing</a>
         <span class="sep" aria-hidden="true">·</span>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        {{ if .Date.IsZero }}<span>Draft</span>{{ else }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
         {{- if ge .ReadingTime 1 }}
         <span class="sep" aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span>
         {{- end }}

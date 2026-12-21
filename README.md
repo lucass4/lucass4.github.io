@@ -120,9 +120,8 @@ The existing `stack` and `bars` shortcodes remain available for inline figures.
 #### Authoring an SVG
 
 The drawing is hand-placed. There is no layout engine, so coordinates, label positions
-and collisions are yours to get right. Both existing diagrams use a viewBox of roughly
-920x600 to 980x620 and scale to 100% width, which at the prose column's 672px renders
-10px type at about 7px.
+and collisions are yours to get right. Check labels at the inline drawing size and in the full-size view. On phones,
+the grouped description replaces the canvas.
 
 | Class | Goes on | Does |
 |---|---|---|
@@ -157,15 +156,3 @@ When a connector points at another connector instead of at a node, the component
 leaves is a gate on that edge. Kyverno is drawn that way: Argo CD applies to the API
 server, which calls the admission webhook and refuses the request itself on a deny, so
 nothing routes through Kyverno.
-
-Articles go in `content/writing/`. The section, its nav entry and the home page's Writing
-block all appear only once at least one article is published. There is no flag to set:
-the templates check whether the section has pages, which is what keeps an empty Writing
-link out of the navigation today.
-
-Anything with `draft: true` stays out of the production build.
-
-**A draft still creates its section.** A single `draft: true` file in `content/writing/`
-makes Hugo build an empty `/writing/` index and list it in the sitemap. Articles that are
-not ready live in `drafts/` at the repo root, which Hugo never reads. See
-[`drafts/README.md`](drafts/README.md).

@@ -1,7 +1,7 @@
 {{- $main := resources.Get "css/main.css" -}}
 {{- $chroma := resources.Get "css/chroma.css" -}}
 {{- $diagram := resources.Get "css/diagram-system.css" -}}
-{{- $css := slice $main $diagram $chroma | resources.Concat "css/site.css" -}}
+{{- $css := slice $main $diagram $chroma (resources.Get "css/notebook.css") | resources.Concat "css/site.css" -}}
 {{- if hugo.IsProduction -}}
   {{- $css = $css | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

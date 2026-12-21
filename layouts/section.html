@@ -10,9 +10,9 @@
   </header>
 
   {{- with .RegularPages }}
-  <ul class="article-list article-list--index">
+  <ul >
     {{- range . }}
-    {{ partial "article-preview.html" (dict "page" . "level" 2) }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{- end }}
   </ul>
   {{- end }}

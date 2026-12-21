@@ -1,0 +1,4 @@
+{{/* Sort ties by title so same-day releases have a stable order across every surface. */}}
+{{ $pages := where site.RegularPages "Section" "in" (slice "writing" "work" "leadership") }}
+{{ $dated := where $pages "Date.IsZero" false }}
+{{ return (sort (sort $dated "Title") "Date" "desc") }}

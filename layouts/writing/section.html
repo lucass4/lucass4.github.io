@@ -1,16 +1,16 @@
 {{ define "main" }}
-<div class="wrap wrap--narrow">
-  <header class="page-head">
-    <h1 class="page-head__title">{{ .Title }}</h1>
-    {{- with .Content }}
-    <div class="page-head__lede">{{ . }}</div>
-    {{- end }}
-  </header>
-
-  <ul class="article-list article-list--index">
-    {{- range .RegularPages }}
-    {{ partial "article-preview.html" (dict "page" . "level" 2) }}
-    {{- end }}
-  </ul>
-</div>
+<section class="collection">
+  <header class="collection-title"><h1>Writing</h1>{{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">Writing RSS</a>{{ end }}</header>
+  {{ $posts := partialCached "publications.html" . }}
+  {{ range $posts.GroupByDate "2006" }}
+    <div class="year-group"><h2>{{ .Key }}</h2><ol>
+      {{ range .Pages }}
+      <li>
+        <div class="record"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ partial "excerpt.html" . }}</p></div>
+        <small>{{ if ne .Section "writing" }}Case study · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan" }}</time></small>
+      </li>
+      {{ end }}
+    </ol></div>
+  {{ end }}
+</section>
 {{ end }}

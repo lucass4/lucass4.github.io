@@ -14,25 +14,15 @@ enableGitInfo = false
 # Nothing here sets `theme`: the layouts in layouts/ are the theme.
 
 [params]
-  description = "Lucas Sant' Anna works across engineering leadership and platform architecture, most recently building and leading DevOps Engineering at Fortis Games."
+  description = "Lucas Sant' Anna’s personal notebook on engineering, experiments and life outside work in New Westminster, British Columbia."
   authorName = "Lucas Sant' Anna"
   location = "Metro Vancouver, Canada"
-  headline = "I design platforms and lead the teams that build them."
   # Deliberately no email address. It would be scraped out of the rendered HTML.
   linkedin = "https://linkedin.com/in/lucassantanna"
   github = "https://github.com/lucass4"
   # Cloudflare Web Analytics beacon token. Public by design: it ships in every
   # page. Cookieless, so no consent banner. Empty means no beacon.
   cloudflareAnalyticsToken = "3d84db668b2c4562ba024a776c190a9f"
-  # The home page's selected work, in order. Deliberately mixed: leadership,
-  # architecture, leadership, architecture. A `weight` across one section
-  # cannot express that.
-  featured = [
-    "/leadership/building-devops-engineering",
-    "/work/kubernetes-platform-architecture",
-    "/leadership/support-engineering-rotation",
-    "/work/infrastructure-agent",
-  ]
 
 [markup]
   [markup.goldmark.renderer]

@@ -1,30 +1,32 @@
 ---
 title: "Resume"
-linkTitle: "Resume"
-# ponytail: draft until both PDFs exist; the header nav drops the link on its own.
-draft: true
-description: "Two resume versions of the same career: Sr. Manager, DevOps Engineering at Fortis Games, one leading with engineering management and one with principal-level architecture."
+description: "Platform engineering and engineering leadership experience."
 ---
+I design infrastructure platforms and lead engineering teams. I live in New Westminster, British Columbia.
 
-I keep two versions of my resume. Both describe the same career; they differ only in what
-they lead with.
+[Selected work](/work/) · [LinkedIn](https://linkedin.com/in/lucassantanna)
 
-<!-- ponytail: no PDFs are supplied yet, so there is nothing to link. When a
-     version exists, drop the PDF in static/ and add one markdown link under
-     its heading below, e.g. [Download PDF](/resume-engineering-manager.pdf). -->
+## Experience
 
-## Engineering Manager
 
-This version leads with building and running DevOps Engineering at Fortis Games. It covers
-managing ten engineers across four areas, moving toward domain leads, and establishing
-RFC, ADR and incident-management processes to support asynchronous decisions.
+<ul class="timeline">
+<li><span class="meta">Mar 2026 &ndash; present</span><span class="role">Sr. Manager, DevOps Engineering</span><span>Fortis Games &middot; Remote</span></li>
+<li><span class="meta">Jan 2024 &ndash; Mar 2026</span><span class="role">Principal Software Engineer, Infrastructure Technical Lead</span><span>Fortis Games &middot; Remote</span></li>
+<li><span class="meta">Aug 2022 &ndash; Jan 2024</span><span class="role">Principal Software Developer, SRE</span><span>Prodigy Education &middot; Remote</span></li>
+<li><span class="meta">Feb 2022 &ndash; Aug 2022</span><span class="role">Staff Platform Systems Engineer</span><span>Wrapbook &middot; Remote</span></li>
+<li><span class="meta">Dec 2020 &ndash; Dec 2021</span><span class="role">Senior DevOps Engineer</span><span>Prodigy Education &middot; Remote</span></li>
+<li><span class="meta">May 2020 &ndash; Dec 2020</span><span class="role">Team Leader</span><span>ChatFood</span></li>
+<li><span class="meta">Nov 2017 &ndash; Apr 2020</span><span class="role">Principal Software Engineer</span><span>Receptiviti</span></li>
+<li><span class="meta">2016 &ndash; 2017</span><span class="role">Senior Software Engineer</span><span>Arcus</span></li>
+<li><span class="meta">Sep 2014 &ndash; Nov 2016</span><span class="role">Senior Backend Engineer, SRE</span><span>NS90</span></li>
+<li><span class="meta">2010 &ndash; 2014</span><span class="role">Solutions Architect</span><span>Grupo Mult</span></li>
+<li><span class="meta">2008 &ndash; 2010</span><span class="role">Java Web Developer</span><span>Squadra Digital</span></li>
+</ul>
 
-## Principal Engineer
+## Education
 
-This version leads with the architecture itself. It covers the Kubernetes platform at
-Fortis, including the zero-downtime ECS-to-EKS cutover, the Karpenter migration at
-Prodigy, and the distributed systems work with Kafka and RabbitMQ before that.
+**São Judas Tadeu (formerly UNIMONTE)**\
+Undergraduate Degree (Technologist) in Systems Analysis and Development, 2013
 
-My career history is on [LinkedIn](https://linkedin.com/in/lucassantanna). The two
-tailored PDF resumes will be linked here when available. Code is on
-[GitHub](https://github.com/lucass4).
+**Colégio COTEMIG**\
+Technical Diploma in Business Information Technology, 2005

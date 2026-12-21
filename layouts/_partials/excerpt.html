@@ -1,0 +1,7 @@
+{{ $excerpt := .Params.summary }}
+{{ if not $excerpt }}
+  {{ with findRE "(?s)<p(?: [^>]*)?>.*?</p>" .Content 1 }}
+    {{ $excerpt = index . 0 }}
+  {{ end }}
+{{ end }}
+{{ return ($excerpt | default "" | plainify | htmlUnescape) }}

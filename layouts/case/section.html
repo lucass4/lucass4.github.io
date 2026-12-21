@@ -1,16 +1,19 @@
 {{ define "main" }}
-<div class="wrap wrap--narrow">
-  <header class="page-head">
-    <h1 class="page-head__title">{{ .Title }}</h1>
-    {{- with .Content }}
-    <div class="page-head__lede">{{ . }}</div>
-    {{- end }}
-  </header>
-
-  <ol class="case-list case-list--index">
-    {{- range .RegularPages }}
-    {{ partial "case-preview.html" (dict "page" . "level" 2) }}
-    {{- end }}
-  </ol>
-</div>
+<section class="collection">
+  <header class="collection-title"><h1>{{ .Title }}</h1><a href="{{ (site.GetPage "/resume").RelPermalink }}">Resume</a></header>
+  {{ $cases := where site.RegularPages "Section" "in" (slice "work" "leadership") }}
+  {{ range slice "platform" "leadership" }}
+    {{ $area := . }}
+    {{ if or (eq $.Section "work") (eq $area "leadership") }}
+    <div class="year-group work-group"><h2>{{ cond (eq $area "platform") "Platform engineering" "Engineering leadership" }}</h2><ol>
+      {{ range $cases }}
+        {{ $default := cond (eq .Section "leadership") "leadership" "platform" }}
+        {{ if eq (.Params.area | default $default) $area }}
+        <li><div class="record"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.problem | default (partial "excerpt.html" .) }}</p></div></li>
+        {{ end }}
+      {{ end }}
+    </ol></div>
+    {{ end }}
+  {{ end }}
+</section>
 {{ end }}

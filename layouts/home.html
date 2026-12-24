@@ -2,7 +2,7 @@
 {{ $posts := partialCached "publications.html" . }}
 <div class="notebook"><div class="shell body-shell">
   <header class="notetop">
-    <p class="bookname">Personal notebook</p><p>New Westminster, British Columbia</p>
+    <p class="bookname">Personal notebook</p>{{ .Content }}
   </header>
   {{ with $posts }}
     {{ $lead := index . 0 }}
@@ -36,7 +36,7 @@
       <aside>
         <section class="bio">
           <h2>Outside work</h2>
-          <p>I live in New Westminster, British Columbia. I box, do CrossFit and tinker with a homelab and a 3D printer. I play drums and, more quietly, acoustic guitar.</p>
+          <p>I box, do CrossFit and tinker with a homelab and a 3D printer.</p>
           <a href="{{ (site.GetPage "/about").RelPermalink }}">More about me</a>
         </section>
         <section class="works"><h2>Selected work</h2>

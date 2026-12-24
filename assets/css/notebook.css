@@ -85,8 +85,11 @@
   grid-template-columns: 110px 1fr;
 }
 .notebook .entries a,
-.notebook .story a {
-  text-decoration: none;
+.notebook .story a,
+.record h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 .notebook .entries a {
   line-height: 1.23;
@@ -309,8 +312,8 @@
 .mode {
   display: grid;
   place-items: center;
-  width: 40px;
-  min-height: 40px;
+  width: 44px;
+  min-height: 44px;
   border: 0;
   background: none;
   color: var(--text);
@@ -319,12 +322,9 @@
 .mode[hidden] {
   display: none;
 }
-.mode span {
-  width: 17px;
-  height: 17px;
-  border: 1.6px solid currentColor;
-  border-radius: 100%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+.mode[data-next-theme="dark"] .sun,
+.mode[data-next-theme="light"] .moon {
+  display: none;
 }
 body:has(.prose-page, .collection) .frame {
   border-bottom: 2px solid var(--text);
@@ -383,10 +383,9 @@ body:has(.prose-page, .collection) .frame {
 }
 .record h3 a {
   color: inherit;
-  text-decoration: none;
 }
 .record h3 a:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 .record p {
   color: var(--text-dim);

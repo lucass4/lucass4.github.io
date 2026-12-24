@@ -13,7 +13,9 @@
 
   function label() {
     var next = current() === "dark" ? "light" : "dark";
-    btn.setAttribute("aria-label", "Switch to " + next + " theme");
+    btn.dataset.nextTheme = next;
+    btn.title = "Switch to " + next + " theme";
+    btn.setAttribute("aria-label", btn.title);
   }
 
   btn.hidden = false;

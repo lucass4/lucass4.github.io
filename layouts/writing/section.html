@@ -1,6 +1,7 @@
 {{ define "main" }}
 <section class="collection">
   <header class="collection-title"><h1>Writing</h1>{{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">Writing RSS</a>{{ end }}</header>
+  {{ with .Content }}<div class="page-head__lede">{{ . }}</div>{{ end }}
   {{ $posts := partialCached "publications.html" . }}
   {{ range $posts.GroupByDate "2006" }}
     <div class="year-group"><h2>{{ .Key }}</h2><ol>
